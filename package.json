@@ -1,9 +1,9 @@
 {
-  "name": "mcp-cost",
+  "name": "mcp-costs",
   "version": "1.0.0",
   "description": "See how many tokens your MCP servers eat before you type a word. Finds unused tools that bloat every request.",
   "type": "module",
-  "bin": { "mcp-cost": "bin/mcp-cost.js" },
+  "bin": { "mcp-costs": "bin/mcp-cost.js" },
   "files": ["bin", "src"],
   "scripts": { "test": "node --test test/*.test.js" },
   "engines": { "node": ">=18.17" },

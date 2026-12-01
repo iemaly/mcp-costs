@@ -8,10 +8,10 @@ import { render, c } from './report.js';
 const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
 
 const HELP = `
-  ${c.bold('mcp-cost')} — see how many tokens your MCP servers eat before you type a word.
+  ${c.bold('mcp-costs')} — see how many tokens your MCP servers eat before you type a word.
 
   Usage
-    npx mcp-cost [options]
+    npx mcp-costs [options]
 
   Options
     --config <file>   Read this MCP config instead of auto-detecting (repeatable)
@@ -27,7 +27,7 @@ const HELP = `
     -v, --version     Show version
 
   Auto-detects: Claude Code, Claude Desktop, Cursor, VS Code, Windsurf, Gemini CLI.
-  mcp-cost starts each server exactly like your client does, asks for its tool
+  mcp-costs starts each server exactly like your client does, asks for its tool
   list, and stops it. It sends nothing anywhere (except --exact).
 `;
 
@@ -80,7 +80,7 @@ const key = (s) => s.replace(/[^a-zA-Z0-9_-]/g, '_');
 
 export async function main(argv) {
   let o;
-  try { o = parseArgs(argv); } catch (e) { console.error(`mcp-cost: ${e.message}\nRun mcp-cost --help`); return 2; }
+  try { o = parseArgs(argv); } catch (e) { console.error(`mcp-costs: ${e.message}\nRun mcp-costs --help`); return 2; }
   if (o.help) { console.log(HELP); return 0; }
   if (o.version) { console.log(pkg.version); return 0; }
 
@@ -154,7 +154,7 @@ export async function main(argv) {
       }
       tilde = false;
     } catch (e) {
-      console.error(`mcp-cost: ${e.message}`);
+      console.error(`mcp-costs: ${e.message}`);
       return 1;
     }
   }

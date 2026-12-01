@@ -1,18 +1,18 @@
-# mcp-cost
+# mcp-costs
 
 **See how many tokens your MCP servers eat before you type a word.**
 
 Every MCP server you add sends its full tool list (names, descriptions, JSON schemas) to the model on **every request**. Five or six servers can quietly take 20–30k tokens of your context window, mostly for tools you never use.
 
-`mcp-cost` reads your existing MCP config, asks each server for its tools, and shows you what it costs. If you use Claude Code, it also checks your session logs and points out the tools you never call.
+`mcp-costs` reads your existing MCP config, asks each server for its tools, and shows you what it costs. If you use Claude Code, it also checks your session logs and points out the tools you never call.
 
 ```bash
-npx mcp-cost
+npx mcp-costs
 ```
 
 No install, no API key, no config. Node 18.17+.
 
-![mcp-cost report](docs/report.png)
+![mcp-costs report](docs/report.png)
 
 <sub>Six popular public servers on a demo machine. Call counts come from a sample session log.</sub>
 
@@ -37,7 +37,7 @@ It finds servers in these places automatically. The same server listed in severa
 | Windsurf | `~/.codeium/windsurf/mcp_config.json` |
 | Gemini CLI | `~/.gemini/settings.json`, `.gemini/settings.json` |
 
-Any other file: `npx mcp-cost --config path/to/mcp.json`
+Any other file: `npx mcp-costs --config path/to/mcp.json`
 
 Local (stdio) and remote (Streamable HTTP) servers both work. Remote servers that need OAuth are listed as skipped.
 
@@ -62,7 +62,7 @@ The default numbers (marked `~`) are an offline estimate. The ratio was calibrat
 Want exact numbers? With an Anthropic API key:
 
 ```bash
-ANTHROPIC_API_KEY=sk-... npx -p @anthropic-ai/sdk -p mcp-cost mcp-cost --exact
+ANTHROPIC_API_KEY=sk-... npx -p @anthropic-ai/sdk -p mcp-costs mcp-costs --exact
 ```
 
 This calls Anthropic's `count_tokens` endpoint once with and once without your tools, and scales the report to match.
@@ -72,7 +72,7 @@ Clients that support tool search (deferred loading) may load only part of the li
 ## Is it safe to run?
 
 - It starts each server **exactly the way your client already does**, using the command in your config, asks for the tool list, and stops it. It does not call any tools.
-- Want to see what it will start first? Run `npx mcp-cost --list`.
+- Want to see what it will start first? Run `npx mcp-costs --list`.
 - Nothing leaves your machine, except remote MCP servers you already configured, and the token-count API if you pass `--exact`.
 - Claude Code logs are read locally to count calls. Nothing is stored or uploaded.
 - Zero dependencies. About 750 lines of plain JavaScript you can read in one sitting.

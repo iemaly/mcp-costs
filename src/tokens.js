@@ -36,7 +36,7 @@ export async function exactTotal(servers, model) {
   try {
     ({ default: Anthropic } = await import('@anthropic-ai/sdk'));
   } catch {
-    throw new Error('--exact needs the Anthropic SDK. Run:\n  npx -p @anthropic-ai/sdk -p mcp-cost mcp-cost --exact');
+    throw new Error('--exact needs the Anthropic SDK. Run:\n  npx -p @anthropic-ai/sdk -p mcp-costs mcp-costs --exact');
   }
   if (!process.env.ANTHROPIC_API_KEY) throw new Error('--exact needs ANTHROPIC_API_KEY in your environment.');
   const client = new Anthropic();

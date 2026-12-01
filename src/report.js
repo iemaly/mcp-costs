@@ -30,13 +30,13 @@ export function render(result) {
   const line = (s = '') => out.push(s);
 
   line();
-  line(`  ${c.bold('mcp-cost')}  ${c.dim('what your MCP servers cost before you type a word')}`);
+  line(`  ${c.bold('mcp-costs')}  ${c.dim('what your MCP servers cost before you type a word')}`);
   line();
 
   if (!servers.length && !failed.length) {
     line('  No MCP servers found.');
     line(c.dim(`  Looked in: ${sources.map((s) => s.file).join(', ') || 'the usual config files'}`));
-    line(c.dim('  Point at a file with:  mcp-cost --config path/to/mcp.json'));
+    line(c.dim('  Point at a file with:  mcp-costs --config path/to/mcp.json'));
     line();
     return out.join('\n');
   }
