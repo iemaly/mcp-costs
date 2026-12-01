@@ -14,6 +14,8 @@ No install, no API key, no config. Node 18.17+.
 
 ![mcp-cost report](docs/report.png)
 
+<sub>Six popular public servers on a demo machine. Call counts come from a sample session log.</sub>
+
 ## What it tells you
 
 - **Tokens per server** and how much of a 200k context window that is.
