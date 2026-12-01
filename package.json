@@ -8,7 +8,7 @@
   "scripts": { "test": "node --test test/*.test.js" },
   "engines": { "node": ">=18.17" },
   "keywords": ["mcp", "model-context-protocol", "tokens", "context-window", "claude-code", "cursor", "llm", "cli"],
-  "repository": { "type": "git", "url": "git+https://github.com/iemaly/mcp-cost.git" },
+  "repository": { "type": "git", "url": "git+https://github.com/iemaly/mcp-costs.git" },
   "license": "MIT",
   "author": "Ali Haider"
 }
